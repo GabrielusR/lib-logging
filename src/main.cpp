@@ -5,7 +5,9 @@
 
 int main() {
 
-	void * libHandle = dlopen("./build/liblogd.so", RTLD_LAZY);
+	void * libHandle = dlopen("./build/liblog.so", RTLD_LAZY);
+
+	if(!libHandle) libHandle = dlopen("./build/liblogd.so", RTLD_LAZY);
 
 	if(!libHandle) exit(EXIT_FAILURE);
 
